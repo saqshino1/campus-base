@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f9fe">
+<meta name="description" content="CAMPUS BASEは、大学生の学び・レポート・奨学金探しをAIでサポートする学生向けプラットフォームです。">
+<title>CAMPUS BASE — Upgrade Your Campus Life</title>
+<style>
+
+:root{--bg:#f7f9fe;--panel:#ffffff;--panel2:#f0f5ff;--text:#111a32;--muted:#66738f;--blue:#347cf6;--cyan:#13b8c8;--purple:#8065e8;--line:rgba(53,88,150,.14);--glow:0 18px 55px rgba(55,104,190,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7;overflow-x:hidden;line-break:strict}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 78% 8%,rgba(75,145,255,.13),transparent 35%),radial-gradient(ellipse at 5% 45%,rgba(145,120,245,.09),transparent 30%),linear-gradient(180deg,#fff,#f5f8ff 70%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.28;background-image:linear-gradient(rgba(83,126,202,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(83,126,202,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+h1,h2,h3{ text-wrap:balance } p{ text-wrap:pretty; overflow-wrap:normal; word-break:normal } a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5;background:rgba(255,255,255,.72);backdrop-filter:blur(16px)}.brand{font-size:19px;font-weight:850;letter-spacing:.11em}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:30px;color:#53627f;font-size:13px}.navlinks a:hover{color:#168ca8}.navcta,.btn{border:1px solid rgba(52,124,246,.3);background:linear-gradient(120deg,rgba(59,130,246,.09),rgba(19,184,200,.07));color:#17305c;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:.2s;cursor:pointer}.navcta:hover,.btn:hover{transform:translateY(-2px);box-shadow:var(--glow);border-color:var(--cyan)}.hero{padding:104px 0 92px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;min-height:630px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(19,184,200,.27);border-radius:99px;padding:7px 12px;color:#087d91;font-size:11px;letter-spacing:.13em;background:rgba(19,184,200,.06)}.pulse{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}h1{font-size:clamp(42px,6vw,72px);line-height:1.12;letter-spacing:-.055em;margin:24px 0 20px;font-weight:850}h1 .gradient,.gradient{background:linear-gradient(100deg,#2456bd 5%,#347cf6 48%,#08aebc 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;max-width:570px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn.primary{background:linear-gradient(110deg,#347cf6,#20bdcf);border:0;color:#fff;padding:14px 22px;box-shadow:0 9px 25px rgba(52,124,246,.2)}.micro{font-size:11px;color:#8794ad;margin-top:18px}.visual{height:430px;position:relative;display:grid;place-items:center}.orb{width:275px;height:275px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(145,230,255,.95),rgba(91,151,255,.62) 22%,rgba(151,129,245,.36) 48%,rgba(255,255,255,.05) 72%);filter:drop-shadow(0 12px 38px rgba(68,145,255,.28));position:relative;animation:float 7s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-34px;border:1px solid rgba(65,139,232,.34);border-radius:50%;transform:rotate(-25deg) scaleY(.42)}.orb:after{inset:-65px;transform:rotate(38deg) scaleY(.34);border-color:rgba(145,119,235,.3)}.orbit{position:absolute;width:360px;height:360px;border:1px dashed rgba(83,135,216,.25);border-radius:50%;animation:spin 34s linear infinite}.orbit:before{content:"";position:absolute;top:43px;left:50px;width:9px;height:9px;background:var(--cyan);border-radius:50%;box-shadow:0 0 20px var(--cyan)}.float-card{position:absolute;padding:13px 16px;background:rgba(255,255,255,.88);border:1px solid rgba(106,145,210,.25);backdrop-filter:blur(15px);border-radius:14px;box-shadow:0 12px 32px rgba(42,75,135,.12);font-size:12px;color:#53627f}.float-card b{display:block;font-size:14px;color:#172442}.fc1{top:53px;left:0}.fc2{right:-4px;top:120px}.fc3{bottom:45px;left:40px}.section{padding:88px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.kicker{color:#168da5;font-size:11px;letter-spacing:.2em;font-weight:800}.section h2{font-size:clamp(29px,4vw,43px);line-height:1.2;letter-spacing:-.035em;margin:12px 0}.section-head p{color:var(--muted);font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{position:relative;overflow:hidden;border:1px solid rgba(72,112,180,.15);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,249,255,.96));padding:26px;min-height:300px;transition:.25s;box-shadow:0 8px 28px rgba(48,83,145,.045)}.card:hover{transform:translateY(-6px);border-color:rgba(19,184,200,.48);box-shadow:var(--glow)}.card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-100px;top:-100px;background:var(--accent);filter:blur(75px);opacity:.12}.num{font-size:11px;color:#8a97b0;letter-spacing:.15em}.iconbox{width:49px;height:49px;border-radius:14px;background:rgba(68,125,220,.07);border:1px solid rgba(72,112,180,.13);display:grid;place-items:center;font-size:23px;margin:25px 0 17px;color:#347cf6}.card h3{font-size:21px;margin:0 0 9px;color:#172442}.card p{font-size:13px;color:var(--muted);min-height:66px}.card .more{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.08em}.feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.feature-panel{border:1px solid rgba(72,112,180,.16);border-radius:22px;background:linear-gradient(145deg,#fff,#f2f6ff);padding:25px;box-shadow:var(--glow)}.panel-top{display:flex;justify-content:space-between;color:#71809e;font-size:11px;border-bottom:1px solid var(--line);padding-bottom:15px}.checkrow{display:flex;gap:12px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(72,112,180,.1);font-size:13px;color:#1d2b49}.check{width:22px;height:22px;flex:none;border-radius:7px;background:rgba(19,184,200,.1);color:#0798a8;display:grid;place-items:center}.checkrow small{display:block;color:#7a88a3;margin-top:3px}.feature-copy h2{font-size:35px;line-height:1.25;margin:12px 0}.feature-copy p{color:var(--muted);font-size:14px}.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{font-size:11px;color:#596985;border:1px solid rgba(72,112,180,.15);border-radius:99px;padding:7px 11px;background:rgba(255,255,255,.7)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:22px;border:1px solid rgba(72,112,180,.15);border-radius:17px;background:rgba(255,255,255,.8);box-shadow:0 8px 25px rgba(48,83,145,.04)}.stepno{font-size:12px;color:#168da5;letter-spacing:.14em}.step h3{font-size:16px;margin:12px 0 7px;color:#1d2b49}.step p{font-size:12px;color:var(--muted);margin:0}.cta{border:1px solid rgba(75,137,220,.22);border-radius:25px;padding:52px 30px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(83,145,245,.13),transparent 65%),rgba(255,255,255,.86);box-shadow:var(--glow)}.cta h2{font-size:clamp(28px,4vw,42px);margin:0 0 12px}.cta p{color:var(--muted);font-size:14px;margin:0 auto 24px;max-width:560px}.contact{max-width:590px;margin:30px auto 0;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#65738f}.field input,.field select{width:100%;background:#fff;border:1px solid rgba(72,112,180,.22);border-radius:10px;padding:12px;color:#172442;font:inherit;font-size:13px;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(19,184,200,.08)}.contact button{grid-column:1/-1;justify-content:center;margin-top:6px}.formnote{font-size:11px;color:#8794ad;text-align:center;margin-top:12px}.notice{display:none;margin-top:13px;color:#07846c;font-size:12px;text-align:center}.footer{border-top:1px solid var(--line);padding:28px 0;color:#8794ad;font-size:11px;background:rgba(255,255,255,.55)}.footerin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:#24395f;letter-spacing:.1em}@keyframes float{50%{transform:translateY(-15px)}}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:72px 0 35px;gap:5px;text-align:center}.hero h1 br{display:block}.hero h1{max-width:620px;margin-left:auto;margin-right:auto}.hero p{margin:auto}.hero-actions{justify-content:center}.visual{height:350px}.orb{width:210px;height:210px}.orbit{width:290px;height:290px}.fc1{left:0;top:20px}.fc2{right:0;top:90px}.fc3{bottom:20px;left:0}.cards{grid-template-columns:1fr}.card{min-height:unset}.card p{min-height:unset}.feature{grid-template-columns:1fr;gap:30px}.steps{grid-template-columns:1fr}.section{padding:65px 0}.contact{grid-template-columns:1fr}.field.full{grid-column:auto}.contact button{grid-column:auto}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#">CAMPUS<span>.</span>BASE</a>
+  <nav class="navlinks"><a href="#services">サービス</a><a href="#about">特徴</a><a href="#how">使い方</a></nav>
+  <a class="navcta" href="#contact">先行利用に参加 <span>↗</span></a>
+</header>
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span> BUILT FOR THE NEXT GENERATION</div>
+    <h1><span class="keep-line">大学生活を、</span><br><span class="gradient keep-line">次のステージへ。</span></h1>
+    <p>CAMPUS BASEは、大学生の「学ぶ」「提出する」「支援を見つける」をAIでサポートするプラットフォーム。毎日の面倒を、もっとスマートに。</p>
+    <div class="hero-actions"><a class="btn primary" href="#services">サービスを見る <span>↓</span></a><a class="btn" href="#contact">先行利用に参加 <span>↗</span></a></div>
+    <div class="micro">OSAKA METROPOLITAN UNIVERSITY STUDENTS — EARLY ACCESS</div>
+  </div>
+  <div class="visual" aria-label="AIをイメージした光る球体のビジュアル">
+    <div class="orbit"></div><div class="orb"></div>
+    <div class="float-card fc1">AI WORKSPACE<b>One campus platform</b></div>
+    <div class="float-card fc2">SMART STUDY<b>Learn more efficiently</b></div>
+    <div class="float-card fc3">CAMPUS SUPPORT<b>Find your next step</b></div>
+  </div>
+</section>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">OUR SERVICES</div><h2>大学生活に必要な<br>機能を、<span class="gradient">ひとつに。</span></h2><p>それぞれの悩みに特化した3つのAIサービスからスタートします。</p></div>
+    <div class="cards">
+      <a class="card" href="labcheck.html" style="--accent:#4c9cff"><div class="num">01 / REPORT ASSISTANT</div><div class="iconbox">⌁</div><h3>LabCheck</h3><p>実験レポートの提出前チェックをサポート。有効数字・単位・グラフ・構成など、理系レポート特有の確認を効率化。</p><div class="more">EXPLORE LABCHECK　↗</div></a>
+      <a class="card" href="#grant" style="--accent:#4ce0c0"><div class="num">02 / OPPORTUNITY FINDER</div><div class="iconbox">◇</div><h3>GrantFinder</h3><p>奨学金や大学生向け支援制度を探しやすく。応募資格・金額・締切を整理して、自分に合う制度を見つける。</p><div class="more">EXPLORE GRANTFINDER　↗</div></a>
+      <a class="card" href="#lecture" style="--accent:#aa8cff"><div class="num">03 / AI STUDY PARTNER</div><div class="iconbox">✳</div><h3>LectureMate</h3><p>講義資料を要点・重要公式・用語集・練習問題に変換。読むだけで終わらない、自分専用の学習体験へ。</p><div class="more">EXPLORE LECTUREMATE　↗</div></a>
+    </div>
+  </div>
+</section>
+<section class="section" id="about">
+  <div class="wrap feature">
+    <div class="feature-panel">
+      <div class="panel-top"><span>PRE-SUBMISSION CHECK</span><span>LABCHECK / PREVIEW</span></div>
+      <div class="checkrow"><span class="check">✓</span><div><b>単位・表記の確認</b><small>数値と単位の組み合わせをチェック</small></div></div>
+      <div class="checkrow"><span class="check">✓</span><div><b>グラフの確認</b><small>軸ラベル・単位・凡例の抜けを確認</small></div></div>
+      <div class="checkrow"><span class="check">◎</span><div><b>考察の確認ポイント</b><small>結果と説明のつながりを見直すヒント</small></div></div>
+      <div class="pillrow"><span class="pill">AI ASSISTED</span><span class="pill">STUDENT FIRST</span><span class="pill">BUILT TO IMPROVE</span></div>
+    </div>
+    <div class="feature-copy"><div class="kicker">WHY CAMPUS BASE</div><h2>学生のリアルな<br>課題から、<span class="gradient">つくる。</span></h2><p>便利そうな機能を並べるのではなく、大学生活で実際に時間がかかること、情報を見つけにくいこと、理解しづらいことに向き合います。</p><p>まずは大阪公立大学の理系学生を中心に、使った人の声をもとに改善していきます。</p></div>
+  </div>
+</section>
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">HOW IT WORKS</div><h2>使い方は、シンプル。</h2><p>必要なサービスを選んで、いつもの大学生活に取り入れるだけ。</p></div>
+    <div class="steps">
+      <div class="step"><div class="stepno">STEP 01</div><h3>サービスを選ぶ</h3><p>レポート、支援制度、講義の勉強。今の課題に合う機能を選択。</p></div>
+      <div class="step"><div class="stepno">STEP 02</div><h3>情報を入力する</h3><p>必要な資料や条件を入力。目的に合わせてAIがサポート。</p></div>
+      <div class="step"><div class="stepno">STEP 03</div><h3>結果を活用する</h3><p>確認ポイントや学習教材、制度情報を次のアクションにつなげる。</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="lab"><div class="wrap"><div class="feature-copy"><div class="kicker">01 / LABCHECK</div><h2>提出前の不安を、<span class="gradient">チェックに変える。</span></h2><p>実験レポートの有効数字、単位、グラフ、数式表記、構成などを確認するためのAIアシスタントを開発中です。</p><div class="pillrow"><span class="pill">REPORT REVIEW</span><span class="pill">SCIENCE & ENGINEERING</span><span class="pill">IN DEVELOPMENT</span></div><div style="margin-top:24px"><a class="btn primary" href="labcheck.html">LabCheckを試してみる ↗</a></div></div></div></section>
+<section class="section" id="grant"><div class="wrap"><div class="feature-copy"><div class="kicker">02 / GRANTFINDER</div><h2>見逃していた支援を、<br><span class="gradient">見つけよう。</span></h2><p>大学・自治体・財団などの公式情報を整理し、応募資格や締切を確認しやすくする支援制度検索サービスを準備中です。</p><div class="pillrow"><span class="pill">SCHOLARSHIPS</span><span class="pill">STUDENT SUPPORT</span><span class="pill">IN DEVELOPMENT</span></div></div></div></section>
+<section class="section" id="lecture"><div class="wrap"><div class="feature-copy"><div class="kicker">03 / LECTUREMATE</div><h2>講義資料を、<br><span class="gradient">自分専用の教材へ。</span></h2><p>講義資料から要点・重要公式・用語集・練習問題を作成し、理解度の確認をサポートする学習ツールを準備中です。</p><div class="pillrow"><span class="pill">AI LEARNING</span><span class="pill">PERSONAL STUDY</span><span class="pill">IN DEVELOPMENT</span></div></div></div></section>
+<section class="section" id="contact">
+  <div class="wrap"><div class="cta"><div class="kicker">EARLY ACCESS</div><h2>次の大学生活を、<span class="gradient">一緒につくろう。</span></h2><p>現在、関西の学生を中心に試作品の利用者を募集する準備をしています。興味のあるサービスを選んでください。</p>
+    <div class="hero-actions" style="justify-content:center;margin-top:28px">
+      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe1Yy7Qvv8fnR4V2atdf3tglKp-J8bPWYK1Kdumx50_QMxKwg/viewform" target="_blank" rel="noopener noreferrer">先行利用に登録する ↗</a>
+    </div>
+    <div class="formnote">ボタンを押すとGoogleフォームが開きます。必要事項を入力して登録してください。</div>
+  </div></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footerin"><strong>CAMPUS BASE.</strong><span>Built for students, powered by ideas.</span><span>© 2026 CAMPUS BASE — Concept / Early Stage</span></div></footer>
+
+</body>
+</html>
