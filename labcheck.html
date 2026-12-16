@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f9fe">
+<title>LabCheck | CAMPUS BASE</title>
+<style>
+:root{--bg:#f7f9fe;--panel:#fff;--text:#111a32;--muted:#66738f;--blue:#347cf6;--cyan:#13b8c8;--line:rgba(53,88,150,.15);--shadow:0 18px 55px rgba(55,104,190,.10)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff,#f5f8ff);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}.nav{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.1em}.brand span{color:var(--cyan)}a{color:inherit;text-decoration:none}.back{font-size:13px;color:#53627f}
+.hero{padding:46px 0 26px}.tag{color:#087d91;font-size:11px;letter-spacing:.14em;font-weight:800}.hero h1{font-size:clamp(34px,7vw,54px);line-height:1.16;margin:10px 0}.hero p{color:var(--muted);margin:0;max-width:650px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin:18px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:#f5f8ff;border-radius:999px;padding:10px 15px;font-weight:700;color:#53627f;cursor:pointer}.tab.active{background:#eaf3ff;color:#1756b6;border-color:#a9cbff}
+.drop{border:2px dashed #a9c7ef;background:#f7fbff;border-radius:16px;padding:28px 16px;text-align:center}.drop strong{display:block;font-size:17px}.drop p{font-size:13px;color:var(--muted);margin:6px 0 14px}.file{max-width:100%;font-size:13px}.hint{font-size:12px;color:var(--muted);margin-top:10px}
+textarea{width:100%;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:var(--text);background:#fbfdff}label{font-weight:750;display:block;margin-bottom:9px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;background:linear-gradient(110deg,var(--blue),var(--cyan));color:white}.btn.secondary{background:#eef4ff;color:#24436f;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{font-size:12px;color:#697792;background:#f4f7fc;padding:12px 14px;border-radius:12px;margin-top:15px}
+.result{display:none}.score{font-size:38px;font-weight:850;color:#2474d8}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:13px 0}.badge{font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px}.good{background:#e8f8ef;color:#16834b}.warn{background:#fff5df;color:#9b6900}.bad{background:#ffeded;color:#bd3434}.issue{background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px;font-size:14px}.issue b{display:block;margin-bottom:4px}.foot{padding:28px 0 45px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:560px){.card{padding:17px}.hero{padding-top:34px}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><a class="brand" href="index.html">CAMPUS<span>.</span>BASE</a><a class="back" href="index.html">← CAMPUS BASEへ戻る</a></header>
+<section class="hero"><div class="tag">01 / REPORT ASSISTANT</div><h1>LabCheck</h1><p>実験レポートの提出前チェックをサポート。PDFをアップロードするか、文章を入力して検査内容を確認できます。</p></section>
+<section class="card">
+  <div class="tabs"><button class="tab active" id="pdfTab" type="button">PDFをアップロード</button><button class="tab" id="textTab" type="button">文章を入力</button></div>
+  <div id="pdfPanel"><div class="drop"><strong>レポートPDFを選択</strong><p>PDFファイルを選択してください（最大4MB・文字情報を含むPDF）</p><input class="file" id="pdfFile" type="file" accept="application/pdf"><div class="hint" id="fileName">ファイルはまだ選択されていません</div></div></div>
+  <div id="textPanel" hidden><label for="reportText">レポート本文</label><textarea id="reportText" placeholder="ここに実験レポートの文章を貼り付けてください。&#10;&#10;例：実験目的、方法、結果、考察など"></textarea></div>
+  <div class="notice">「検査する」を押すと、入力内容を解析用サーバーへ送信します。送信内容は解析にのみ使用し、保存しません。現在はAI未接続のため、見出し・数値・単位などを機械的に確認する簡易検査で結果を表示します。</div>
+  <div class="actions"><button class="btn" id="checkBtn" type="button">検査する</button><button class="btn secondary" id="clearBtn" type="button">入力をクリア</button></div>
+</section>
+<section class="card result" id="result" aria-live="polite">
+  <div class="tag" id="resultTag">RESULT</div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:8px 0" id="resultTitle">検査結果</h2><div class="score"><span id="resultScore">-</span><span style="font-size:16px;color:#66738f"> / 100</span></div></div>
+  <p style="color:#66738f;font-size:13px;margin-top:0" id="resultSummary"></p>
+  <div id="resultChecks"></div>
+</section>
+<footer class="foot">CAMPUS BASE · LabCheck prototype v1.1</footer>
+</div>
+<script>
+const pdfTab=document.getElementById('pdfTab'),textTab=document.getElementById('textTab'),pdfPanel=document.getElementById('pdfPanel'),textPanel=document.getElementById('textPanel');
+function mode(m){const isPdf=m==='pdf';pdfPanel.hidden=!isPdf;textPanel.hidden=isPdf;pdfTab.classList.toggle('active',isPdf);textTab.classList.toggle('active',!isPdf);document.getElementById('result').style.display='none'}
+pdfTab.addEventListener('click',()=>mode('pdf'));textTab.addEventListener('click',()=>mode('text'));
+document.getElementById('pdfFile').addEventListener('change',e=>{document.getElementById('fileName').textContent=e.target.files[0]?e.target.files[0].name:'ファイルはまだ選択されていません'});
+const API_URL='/api/labcheck/analyze',BADGE={good:['good','良好'],warn:['warn','要確認'],bad:['bad','要修正']},checkBtn=document.getElementById('checkBtn');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function render(data){
+  const r=data.result,src=data.source||{};
+  document.getElementById('resultTag').textContent=data.analyzer.isAI?'AI RESULT':'RULE-BASED RESULT';
+  document.getElementById('resultTitle').textContent='検査結果（'+data.analyzer.name+'）';
+  document.getElementById('resultScore').textContent=r.score;
+  const info=[data.mode==='pdf'?'PDF: '+(src.fileName||'')+(src.pages?'（'+src.pages+'ページ）':''):'文章入力',(src.chars||0).toLocaleString()+'文字'].join(' / ');
+  document.getElementById('resultSummary').textContent=[info,r.summary,data.notice].filter(Boolean).join(' ');
+  const box=document.getElementById('resultChecks');box.replaceChildren();
+  (r.checks||[]).forEach(c=>{
+    const row=el('div','row'),b=BADGE[c.status]||BADGE.warn;
+    row.append(el('b',null,c.label),el('span','badge '+b[0],b[1]));
+    box.append(row);
+    if(c.detail){const i=el('div','issue');i.append(el('b',null,c.detail.title),document.createTextNode(c.detail.message));box.append(i)}
+  });
+  const res=document.getElementById('result');res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+checkBtn.addEventListener('click',async()=>{
+  const f=document.getElementById('pdfFile').files[0],t=document.getElementById('reportText').value.trim(),isPdf=!pdfPanel.hidden;
+  if(isPdf&&!f){alert('先にPDFファイルを選択してください。');return}
+  if(!isPdf&&!t){alert('レポート本文を入力してください。');return}
+  if(isPdf&&f.size>4*1024*1024){alert('PDFファイルが大きすぎます（最大4MB）。');return}
+  let opts;
+  if(isPdf){const fd=new FormData();fd.append('mode','pdf');fd.append('file',f);opts={method:'POST',body:fd}}
+  else opts={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'text',text:t})};
+  const label=checkBtn.textContent;checkBtn.disabled=true;checkBtn.textContent='検査中…';
+  try{
+    const res=await fetch(API_URL,opts);let data;try{data=await res.json()}catch{data=null}
+    if(!res.ok||!data||!data.ok){alert((data&&data.error)||'検査に失敗しました（'+res.status+'）。');return}
+    render(data);
+  }catch(e){alert('サーバーに接続できませんでした。通信環境を確認してください。')}
+  finally{checkBtn.disabled=false;checkBtn.textContent=label}
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{document.getElementById('pdfFile').value='';document.getElementById('fileName').textContent='ファイルはまだ選択されていません';document.getElementById('reportText').value='';document.getElementById('result').style.display='none'});
+</script>
+</body></html>
