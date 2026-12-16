@@ -1,0 +1,11 @@
+{
+  "name": "campus-base",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "unpdf": "^3.1.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^7.0.0"
+  }
+}
